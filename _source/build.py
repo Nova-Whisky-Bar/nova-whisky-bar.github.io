@@ -15,7 +15,7 @@ THREADS = "https://www.threads.com/@novawhisky"
 TEL = "+886-7-330-8050"
 TEL_DISPLAY = "(07) 330-8050"
 MAP = "https://www.google.com/maps/search/?api=1&query=" + "Nova%20Whisky%20Bar%20%E6%96%B0%E6%98%9F%E5%A8%81%E5%A3%AB%E5%BF%8C%E9%85%92%E9%A4%A8"
-UPDATED = "2026-12-14"
+UPDATED = "2026-12-17"
 GSC_VERIFY = "7rN2XwgvWpnXKgskS-hm6eu_E0YZMaUBgmdgYN8YGvY"   # Google Search Console 驗證碼，請勿刪除
 OG_IMG = BASE + "assets/og.png"
 
@@ -401,6 +401,99 @@ POST_UI = {
                closing="이 위스키는 가오슝 링야구의 Nova Whisky Bar에서 맛보실 수 있습니다. 수량이 한정되어 있으니 재고는 매장에서 확인해 주세요."),
 }
 POSTS = [dict(
+    slug="bruichladdich-laddie-15-batch-26-035", date="2026-12-17", img="bruichladdich-laddie-15-26035",
+    about="Bruichladdich The Laddie Fifteen, Batch 26/035, Islay Single Malt Scotch Whisky",
+    text={
+        "zh": dict(
+            title="Bruichladdich The Laddie Fifteen 15 年（批次 26/035）",
+            lead="上官網輸入五位數批次碼，就能查到這瓶酒用了幾桶、哪幾種桶、哪一年蒸餾，連大麥來自哪座農場都有公開。",
+            desc="Bruichladdich The Laddie Fifteen（批次 26/035）：艾雷島布萊迪酒廠的無泥煤 15 年單一麥芽，由 54 桶、2 個蒸餾年份、2 種大麥與 7 種桶型調和，30 桶為首次裝填波本桶，另有法國橡木桶與波爾多紅酒桶，46%。在高雄 Nova Whisky Bar 喝得到。",
+            summary="布萊迪無泥煤 15 年，批次 26/035：54 桶、7 種桶型調和，其中 30 桶是首次裝填波本桶，46%。輸入批次碼就查得到它的身世。",
+            alt="Bruichladdich The Laddie Fifteen 酒瓶，霧面湖水藍瓶身印著深色 BRUICHLADDICH 字樣，背景是 Nova Whisky Bar 的酒架",
+            fig="Bruichladdich The Laddie Fifteen，批次 26/035。",
+            info=[("酒廠", "Bruichladdich Distillery（布萊迪，蘇格蘭艾雷島）"), ("類型", "Islay Single Malt Scotch Whisky（艾雷島單一麥芽蘇格蘭威士忌），無泥煤"),
+                  ("批次", "26/035"), ("酒齡", "15 年"),
+                  ("組成", "54 桶、2 個蒸餾年份、2 種大麥、7 種桶型（54 桶中 46 桶為 2009 年蒸餾）"),
+                  ("桶型", "First Fill Bourbon Casks（首次裝填波本桶，30 桶）、French Oak Casks（法國橡木桶）、Bordeaux Red Wine Casks（波爾多紅酒桶）等"),
+                  ("大麥", "蘇格蘭本島大麥，加上少量有機 Golden Promise"),
+                  ("容量", "700ml"), ("酒精度", "46%"), ("其他", "Non Chill-filtered（非冷凝過濾）")],
+            body=["Bruichladdich 布萊迪是蘇格蘭資訊最透明的酒廠之一，上官網輸入五位數批次碼，就能一窺這瓶酒的身世。",
+                  "像這瓶無泥煤的 The Laddie Fifteen（批次 26/035），由 54 桶、2 個蒸餾年份、2 種大麥與 7 種桶型調和而成，採用蘇格蘭本島大麥與少量有機 Golden Promise，連農場名稱和紅酒桶的葡萄品種都有公開。",
+                  "你看，是不是很詳細？",
+                  "這也是 2001 年復廠後第三個主要的 15 年版本，54 桶裡就有 46 桶是 2009 年蒸餾。",
+                  "為了凸顯酒廠風格，54 桶中有 30 桶是首次裝填波本桶，帶出明亮清甜的果香；搭配法國橡木桶與波爾多紅酒桶，添上莓果、無花果乾和熟李子的氣息。46% 的濃度在口中細細咀嚼，依然充滿層次。",
+                  "想邊看威士忌的履歷邊喝嗎？來 Nova Whisky Bar 坐坐吧！我們直接帶你用批次碼，看看它背後藏了多少細節。"],
+            notes=[("香氣", "柔和甜美的柑橘、李子、莓果、蘋果、無花果乾和淡淡的鹹香，接著是麥芽、太妃糖、花香、蜂蜜、奶油和香草，後段是木質、豆蔻與辛香料"),
+                   ("口感", "柔順口感。剛入口可以感受到莓果、葡萄乾、柑橘、李子、桂圓、鹹香、太妃糖、巧克力、堅果、木質、薄荷與香料"),
+                   ("尾韻", "中等尾韻。莓果、柑橘、李子、蘋果、麥芽、花香、香草草本、木質、豆蔻、椰子與辛香料")]),
+        "en": dict(
+            title="Bruichladdich The Laddie Fifteen (Batch 26/035)",
+            lead="Enter the five-digit batch code on Bruichladdich's website and you'll see how many casks went in, which types, which years they were distilled, and even the farms the barley came from.",
+            desc="Bruichladdich The Laddie Fifteen (Batch 26/035): an unpeated 15-year-old Islay single malt vatted from 54 casks, 2 vintages, 2 barley types and 7 cask types, with 30 first fill bourbon casks alongside French oak and Bordeaux red wine casks, 46%. Pouring at Nova Whisky Bar, Kaohsiung.",
+            summary="Unpeated 15-year-old Bruichladdich, Batch 26/035: 54 casks of 7 types, 30 of them first fill bourbon, 46%. Its full story is a batch code away.",
+            alt="Bruichladdich The Laddie Fifteen bottle, matte turquoise with dark BRUICHLADDICH lettering, in front of the shelves at Nova Whisky Bar",
+            fig="Bruichladdich The Laddie Fifteen, Batch 26/035.",
+            info=[("Distillery", "Bruichladdich Distillery (Islay, Scotland)"), ("Type", "Islay Single Malt Scotch Whisky, unpeated"),
+                  ("Batch", "26/035"), ("Age", "15 years"),
+                  ("Make-up", "54 casks, 2 vintages, 2 barley types, 7 cask types (46 of the 54 casks distilled in 2009)"),
+                  ("Cask type", "First Fill Bourbon Casks (30 casks), French Oak Casks, Bordeaux Red Wine Casks and more"),
+                  ("Barley", "Scottish mainland barley with a small portion of organic Golden Promise"),
+                  ("Volume", "700ml"), ("ABV", "46%"), ("Notes", "Non chill-filtered")],
+            body=["Bruichladdich is one of the most transparent distilleries in Scotland. Enter the five-digit batch code on its website, and you can trace the full story behind your bottle.",
+                  "Take this unpeated bottling of The Laddie Fifteen (Batch 26/035). It was vatted from 54 casks, 2 vintages, 2 barley types and 7 cask types, using Scottish mainland barley with a small portion of organic Golden Promise. The distillery even discloses the name of the farm and the grape varieties behind its red wine casks.",
+                  "Pretty detailed, right?",
+                  "This is also the third major 15-year-old release since the distillery's 2001 revival, and 46 of its 54 casks were distilled in 2009.",
+                  "To bring out the house style, 30 of the 54 casks are first fill bourbon, lending bright, fresh fruit, while French oak and Bordeaux red wine casks add notes of berries, dried figs and ripe plum. At 46%, it keeps revealing new layers as you let it linger on the palate.",
+                  "Fancy reading a whisky's résumé while you sip it? Come and sit with us at Nova Whisky Bar. We'll show you how to use the batch code to uncover just how much detail is hidden behind this bottle."],
+            notes=[("Nose", "Soft, sweet citrus, plum, berries, apple, dried figs and subtle salinity, followed by malt, toffee, floral notes, honey, butter and vanilla. Later, woody notes, cardamom and spices."),
+                   ("Palate", "Smooth mouthfeel. Berries, raisins, citrus, plum, dried longan, salinity, toffee, chocolate, nuts, woody notes, mint and spices."),
+                   ("Finish", "Medium in length. Berries, citrus, plum, apple, malt, floral notes, vanilla, herbs, oak, cardamom, coconut and spices.")]),
+        "ja": dict(
+            title="Bruichladdich The Laddie Fifteen 15年（バッチ26/035）",
+            lead="公式サイトで5桁のバッチコードを入力すれば、樽の数と種類、蒸溜年、そして大麦を育てた農場の名前までわかります。",
+            desc="Bruichladdich The Laddie Fifteen（バッチ26/035）。アイラ島 Bruichladdich 蒸溜所のノンピート15年シングルモルト。54樽・2つの蒸溜年・2種類の大麦・7種類の樽をヴァッティングし、うち30樽が First Fill Bourbon 樽、さらに French Oak 樽と Bordeaux Red Wine 樽を使用、46%。高雄の Nova Whisky Bar で味わえます。",
+            summary="Bruichladdich のノンピート15年、バッチ26/035。7種類・54樽のヴァッティングで、うち30樽が First Fill Bourbon 樽、46%。バッチコードでその素性がわかります。",
+            alt="Bruichladdich The Laddie Fifteen のボトル。マットなターコイズのボトルに濃い色の BRUICHLADDICH の文字。背景は Nova Whisky Bar のボトル棚",
+            fig="Bruichladdich The Laddie Fifteen、バッチ26/035。",
+            info=[("蒸溜所", "Bruichladdich Distillery（スコットランド・アイラ島）"), ("タイプ", "Islay Single Malt Scotch Whisky（アイラ シングルモルト スコッチウイスキー）、ノンピート"),
+                  ("バッチ", "26/035"), ("熟成年数", "15年"),
+                  ("構成", "54樽・2つの蒸溜年・2種類の大麦・7種類の樽（54樽中46樽が2009年蒸溜）"),
+                  ("樽", "First Fill Bourbon Casks（ファーストフィル・バーボン樽、30樽）、French Oak Casks（フレンチオーク樽）、Bordeaux Red Wine Casks（ボルドー赤ワイン樽）ほか"),
+                  ("大麦", "スコットランド本土産の大麦と少量の有機栽培 Golden Promise"),
+                  ("容量", "700ml"), ("アルコール度数", "46%"), ("その他", "Non Chill-filtered（ノンチルフィルター）")],
+            body=["Bruichladdichは、スコッチの中でも情報公開に最も積極的な蒸溜所のひとつ。公式サイトで5桁のバッチコードを入力すれば、そのボトルの素性をのぞくことができます。",
+                  "たとえば今回のノンピート、The Laddie Fifteen（バッチ26/035）は、54樽・2つの蒸溜年・2種類の大麦・7種類の樽をヴァッティングしたもの。スコットランド本土産の大麦に少量の有機栽培Golden Promiseを使い、農場名や赤ワイン樽のブドウ品種まで公開されています。",
+                  "どうです、かなり詳しいでしょう？",
+                  "2001年の再稼働以降、3作目となる主要な15年でもあり、54樽のうち46樽が2009年蒸溜の原酒です。",
+                  "蒸溜所らしさを引き立てるため、54樽中30樽にFirst Fill Bourbon樽を使用し、明るく爽やかな果実味を引き出しています。そこにFrench Oak樽とBordeaux Red Wine樽が、ベリーやドライフィグ、熟したプラムの香りを添えます。46%の度数で、口の中でじっくり味わっても、層の厚さは変わりません。",
+                  "ウイスキーの履歴書を眺めながら飲んでみませんか？ぜひNova Whisky Barへお越しください。バッチコードを使って、このボトルにどれだけのディテールが隠れているのか、一緒にひも解いていきましょう。"],
+            notes=[("香り", "柔らかく甘い柑橘、プラム、ベリー、リンゴ、ドライフィグ、ほのかな塩気。続いてモルト、トフィー、フローラル、蜂蜜、バター、バニラ。後半はウッディさ、カルダモンとスパイス"),
+                   ("味わい", "なめらかな口当たり。ベリー、レーズン、柑橘、プラム、ドライロンガン、塩気、トフィー、チョコレート、ナッツ、ウッディさ、ミントとスパイス"),
+                   ("余韻", "中程度の余韻。ベリー、柑橘、プラム、リンゴ、モルト、フローラル、バニラ、ハーブ、オーク、カルダモン、ココナッツとスパイス")]),
+        "ko": dict(
+            title="Bruichladdich The Laddie Fifteen 15년 (배치 26/035)",
+            lead="공식 홈페이지에 다섯 자리 배치 코드를 입력하면 몇 개의 캐스크가 쓰였는지, 어떤 캐스크인지, 언제 증류했는지, 보리를 키운 농장 이름까지 확인할 수 있습니다.",
+            desc="Bruichladdich The Laddie Fifteen (배치 26/035). 아일라 Bruichladdich 증류소의 논피트 15년 싱글 몰트로, 54개 캐스크, 2개 증류 연도, 2종의 보리, 7종의 캐스크 타입을 블렌딩했습니다. 그중 30개가 First Fill Bourbon 캐스크이며 French Oak 캐스크와 Bordeaux Red Wine 캐스크를 더했고, 46%입니다. 가오슝 Nova Whisky Bar에서 맛볼 수 있습니다.",
+            summary="Bruichladdich 논피트 15년, 배치 26/035. 7종 54개 캐스크를 블렌딩했고 그중 30개가 First Fill Bourbon 캐스크, 46%. 배치 코드로 이력을 확인할 수 있습니다.",
+            alt="Bruichladdich The Laddie Fifteen 보틀. 매트한 청록색 병에 짙은 색 BRUICHLADDICH 글자. 뒤로 Nova Whisky Bar의 술장이 보인다",
+            fig="Bruichladdich The Laddie Fifteen, 배치 26/035.",
+            info=[("증류소", "Bruichladdich Distillery (스코틀랜드 아일라)"), ("유형", "Islay Single Malt Scotch Whisky (아일라 싱글 몰트 스카치위스키), 논피트"),
+                  ("배치", "26/035"), ("숙성", "15년"),
+                  ("구성", "54개 캐스크, 2개 증류 연도, 2종의 보리, 7종의 캐스크 (54개 중 46개가 2009년 증류)"),
+                  ("캐스크", "First Fill Bourbon Casks (퍼스트 필 버번 캐스크, 30개), French Oak Casks (프렌치 오크 캐스크), Bordeaux Red Wine Casks (보르도 레드 와인 캐스크) 등"),
+                  ("보리", "스코틀랜드 본토산 보리와 소량의 유기농 Golden Promise"),
+                  ("용량", "700ml"), ("도수", "46%"), ("기타", "Non Chill-filtered (비냉각 여과)")],
+            body=["Bruichladdich는 스카치 위스키 증류소 중에서도 정보 공개가 가장 투명한 곳 중 하나입니다. 공식 홈페이지에 다섯 자리 배치 코드를 입력하면, 그 병의 이력을 한눈에 들여다볼 수 있죠.",
+                  "이번에 소개하는 논피트 The Laddie Fifteen(배치 26/035)은 54개 캐스크, 2개 증류 연도, 2종의 보리, 7종의 캐스크 타입을 블렌딩해 완성했습니다. 스코틀랜드 본토산 보리에 소량의 유기농 Golden Promise를 더했고, 농장 이름과 레드 와인 캐스크의 포도 품종까지 모두 공개되어 있습니다.",
+                  "어때요, 정말 자세하죠?",
+                  "2001년 재가동 이후 선보인 세 번째 주요 15년 버전이기도 하며, 54개 캐스크 중 46개가 2009년에 증류된 원액입니다.",
+                  "증류소 고유의 스타일을 살리기 위해 54개 중 30개는 First Fill Bourbon 캐스크를 사용해 밝고 산뜻한 과일 향을 끌어냈고, French Oak 캐스크와 Bordeaux Red Wine 캐스크가 베리, 말린 무화과, 잘 익은 자두의 향을 더합니다. 46%의 도수로, 입안에서 천천히 음미해도 여전히 풍부한 층위가 느껴집니다.",
+                  "위스키의 이력서를 보면서 한잔 즐겨 보고 싶지 않으세요? Nova Whisky Bar에 들러 주세요! 배치 코드로 이 한 병에 얼마나 많은 이야기가 숨어 있는지 함께 찾아봐요."],
+            notes=[("향", "부드럽고 달콤한 시트러스, 자두, 베리, 사과, 말린 무화과와 은은한 짠 내음. 이어서 몰트, 토피, 꽃향기, 꿀, 버터와 바닐라. 후반부에는 우디함, 카다멈과 향신료."),
+                   ("맛", "부드러운 질감. 베리, 건포도, 시트러스, 자두, 말린 용안, 짭조름함, 토피, 초콜릿, 견과류, 우디함, 민트와 향신료."),
+                   ("피니시", "중간 길이의 여운. 베리, 시트러스, 자두, 사과, 몰트, 꽃향기, 바닐라, 허브, 오크, 카다멈, 코코넛과 향신료.")]),
+    },
+), dict(
     slug="ardnahoe-5-inaugural-release", date="2026-12-14", img="ardnahoe-5-inaugural",
     about="Ardnahoe 5 Years Old – Inaugural Release, Islay Single Malt Scotch Whisky",
     text={
@@ -1168,7 +1261,7 @@ LINEUP = [
     ("super", "Octomore OBA Redux", "54.2%", "undisclosed"),
 ]
 EVENTS = [dict(
-    id="bruichladdich-20261215", start="2026-12-15T19:30:00+08:00", end="2026-12-15T21:30:00+08:00", door="19:20",
+    id="bruichladdich-20261215", past=True, start="2026-12-15T19:30:00+08:00", end="2026-12-15T21:30:00+08:00", door="19:20",
     price=1000, seats=22, img="event-20261215",
     groups={
         "zh": {"unpeated": "無泥煤｜Bruichladdich", "heavy": "重泥煤｜Port Charlotte", "super": "超重泥煤｜Octomore", "undisclosed": "PPM 未公開"},
@@ -1196,11 +1289,18 @@ EVENTS = [dict(
     },
 )]
 
+PAST_H = {"zh": "過往活動", "en": "Past tastings", "ja": "過去のテイスティング会", "ko": "지난 테이스팅"}
+BOOK_KEYS = {"報名", "Booking", "お申し込み", "신청"}   # 過往活動不顯示報名欄位
+
 def event_html(lang):
-    out = ""
-    for e in EVENTS:
+    out, past_h = "", False
+    for e in sorted(EVENTS, key=lambda e: bool(e.get("past"))):   # 即將舉辦的在前，過往活動在後
+        past = bool(e.get("past"))
         t = e["text"][lang]; g = e["groups"][lang]
-        info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in t["info"])
+        if past and not past_h:
+            out += f'<p class="lineup-h past-h">{PAST_H[lang]}</p>'
+            past_h = True
+        info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in t["info"] if not (past and k in BOOK_KEYS))
         rows, cur = "", None
         for grp, name, abv, ppm in LINEUP:
             if grp != cur:
@@ -1212,15 +1312,19 @@ def event_html(lang):
             rows += f'<li><span>{name}</span><span class="meta2">{abv}{sep}</span></li>'
         rows += "</ol>"
         img = e["img"]
-        out += f"""<article class="event" id="{e['id']}"><picture><source type="image/webp" srcset="{BASE}assets/{img}-900.webp 900w, {BASE}assets/{img}-1600.webp 1600w" sizes="(max-width:900px) 92vw, 700px"><img src="{BASE}assets/{img}-1600.jpg" srcset="{BASE}assets/{img}-900.jpg 900w, {BASE}assets/{img}-1600.jpg 1600w" sizes="(max-width:900px) 92vw, 700px" width="1600" height="837" alt="{html.escape(t['alt'])}" loading="lazy"></picture>
+        book = t["book"]
+        btns = "" if past else f'<p class="btns"><a class="btn" href="{IG}">{book}・Instagram</a><a class="btn ghost" href="{FB}">Facebook</a></p>'
+        out += f"""<article class="event{' past' if past else ''}" id="{e['id']}"><picture><source type="image/webp" srcset="{BASE}assets/{img}-900.webp 900w, {BASE}assets/{img}-1600.webp 1600w" sizes="(max-width:900px) 92vw, 700px"><img src="{BASE}assets/{img}-1600.jpg" srcset="{BASE}assets/{img}-900.jpg 900w, {BASE}assets/{img}-1600.jpg 1600w" sizes="(max-width:900px) 92vw, 700px" width="1600" height="837" alt="{html.escape(t['alt'])}" loading="lazy"></picture>
 <div class="ev-body"><h3>{t['title']}</h3><p>{t['lede']}</p><dl class="info">{info}</dl>
 <p class="lineup-h">{t['lineup_h']}</p><div class="lineup">{rows}</div>
-<p class="btns"><a class="btn" href="{IG}">{t['book']}・Instagram</a><a class="btn ghost" href="{FB}">Facebook</a></p></div></article>"""
+{btns}</div></article>"""
     return out
 
 def event_schema(lang, page_url):
     res = []
     for e in EVENTS:
+        if e.get("past"):   # 活動結束後不再輸出 Event 結構化資料
+            continue
         t = e["text"][lang]
         res.append({"@type": "Event", "@id": BASE + "#" + e["id"], "name": strip(t["title"]), "description": strip(t["lede"]),
             "startDate": e["start"], "endDate": e["end"], "doorTime": e["door"],
@@ -1603,8 +1707,8 @@ def llms():
 ## 官方社群
 {soc}
 
-## 近期品酒會
-- 2026/12/15（二）19:30–21:30「零到一百三十二｜布萊迪的泥煤光譜」：人頭馬君度品牌大使 James 主講，八款 Bruichladdich／Port Charlotte／Octomore（含 PC5 Redux、Octomore 17.1／17.2／17.3、OBA Redux），名額 22 名，NT$1,000／人，私訊 Nova Whisky Bar 報名。
+## 過往品酒會
+- 2026/12/15（二）「零到一百三十二｜布萊迪的泥煤光譜」（已結束）：人頭馬君度品牌大使 James 主講，八款 Bruichladdich／Port Charlotte／Octomore（含 PC5 Redux、Octomore 17.1／17.2／17.3、OBA Redux）。新的品酒會場次會在官方 Instagram、Facebook 與 Threads 公布。
 
 ## 適合誰
 - 想喝蘇格蘭單一麥芽、獨立裝瓶、單桶威士忌的人
@@ -1702,6 +1806,7 @@ summary:hover .qt{color:var(--whisky)}details p{margin:0 0 20px;padding-left:34p
 .lineup-h{font-family:var(--display);font-style:italic;color:var(--whisky);font-size:17px;margin:24px 0 6px}.lg{margin:14px 0 4px;font-size:13px;color:var(--stone);letter-spacing:.04em}
 .lineup ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}.lineup li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .meta2{color:var(--stone);white-space:nowrap}.ev-body .btns{margin-top:22px}
+.past-h{margin:34px 0 0}.event.past{margin-top:12px}
 .post-fig{margin:30px 0 34px;text-align:center}.post-fig img{display:block;width:100%;max-width:460px;height:auto;aspect-ratio:1080/1350;margin:0 auto;border-radius:2px;background:#2a241d}
 .post-fig figcaption{margin:10px auto 0;max-width:460px;font-size:12px;font-weight:400;color:var(--stone);letter-spacing:.04em;line-height:1.7}
 .article{margin-top:32px}.post-h{font-family:var(--serif);font-size:22px;letter-spacing:.04em;margin:44px 0 16px}
