@@ -39,3 +39,4 @@ Allow: /
 Disallow: /journal/_template/
 
 Sitemap: https://nova-whisky-bar.github.io/sitemap.xml
+Sitemap: https://nova-whisky-bar.github.io/sitemap.txt

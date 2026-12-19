@@ -1894,7 +1894,7 @@ def robots():
     bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
             "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
     s = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
-    return s + f"User-agent: *\nAllow: /\nDisallow: /journal/_template/\n\nSitemap: {BASE}sitemap.xml\n"
+    return s + f"User-agent: *\nAllow: /\nDisallow: /journal/_template/\n\nSitemap: {BASE}sitemap.xml\nSitemap: {BASE}sitemap.txt\n"
 
 def llms():
     def plain(key):
@@ -2077,7 +2077,10 @@ def build(out="site", base=None):
                 w(L[l]["path"] + "journal/" + p["slug"] + "/index.html", post_page(p, l))
     w("journal/_template/index.html", article_template())
     w("404.html", page_404())
-    w("sitemap.xml", sitemap())
+    sm = sitemap()
+    w("sitemap.xml", sm)
+    # github.io 的 sitemap.xml 常在 Search Console 卡在「無法擷取」，另出一份純文字版（一行一網址）
+    w("sitemap.txt", "\n".join(re.findall(r"<loc>(.*?)</loc>", sm)) + "\n")
     w("robots.txt", robots())
     w("llms.txt", llms())
     w("assets/style.css", CSS.strip() + "\n")
