@@ -1669,16 +1669,35 @@ def event_title(t):
     sep = " " if " | " in t else ""
     return sep.join(f'<span class="tl">{x}</span>' for x in parts).replace("Douglas Laing", "Douglas&nbsp;Laing")
 
-def event_html(lang):
-    out, past_h = "", False
-    upcoming = sorted((e for e in EVENTS if not e.get("past")), key=lambda e: e["start"])   # 即將舉辦：日期近的在前
-    done = sorted((e for e in EVENTS if e.get("past")), key=lambda e: e["start"], reverse=True)   # 過往活動：新的在前
-    for e in upcoming + done:
+EV_MORE = {"zh": "酒單與報名方式", "en": "Line-up and booking", "ja": "ラインナップとお申し込み", "ko": "라인업과 신청 방법"}
+PAST_PAGE = {
+    "zh": dict(title="過往品酒會｜Nova Whisky Bar 新星威士忌酒館（高雄苓雅威士忌酒吧）", h1="過往品酒會", link="看過往品酒會",
+               desc="Nova Whisky Bar 新星威士忌酒館辦過的品牌品酒會與酒單紀錄。",
+               lead="Nova 辦過的品牌品酒會與酒單紀錄。新的場次會在首頁與官方 Instagram、Facebook、Threads 公布。"),
+    "en": dict(title="Past tastings | Nova Whisky Bar, Kaohsiung", h1="Past tastings", link="Past tastings",
+               desc="Brand tastings hosted at Nova Whisky Bar in Kaohsiung, Taiwan, with their line-ups.",
+               lead="Brand tastings we have hosted at Nova, with their line-ups. New dates are posted on our home page and on Instagram, Facebook and Threads."),
+    "ja": dict(title="過去のテイスティング会｜Nova Whisky Bar 新星威士忌酒館（高雄）", h1="過去のテイスティング会", link="過去のテイスティング会へ",
+               desc="台湾・高雄の Nova Whisky Bar で開いたテイスティング会とラインナップの記録。",
+               lead="Novaで開いたテイスティング会とラインナップの記録です。新しい日程はトップページと公式 Instagram、Facebook、Threads でお知らせします。"),
+    "ko": dict(title="지난 테이스팅｜Nova Whisky Bar 新星威士忌酒館 (가오슝)", h1="지난 테이스팅", link="지난 테이스팅 보기",
+               desc="대만 가오슝 Nova Whisky Bar에서 열었던 브랜드 테이스팅과 라인업 기록.",
+               lead="Nova에서 열었던 브랜드 테이스팅과 라인업 기록입니다. 새 일정은 홈페이지와 공식 Instagram, Facebook, Threads에서 알려 드립니다."),
+}
+
+def past_url(lang):
+    return url_of(lang) + "tastings/"
+
+def event_html(lang, past_only=False):
+    """首頁（past_only=False）：只放即將舉辦的場次，平常只看到主視覺，點圖片才展開；過往品酒會頁：過往場次全部展開"""
+    out = ""
+    if past_only:
+        evs = sorted((e for e in EVENTS if e.get("past")), key=lambda e: e["start"], reverse=True)   # 新的在前
+    else:
+        evs = sorted((e for e in EVENTS if not e.get("past")), key=lambda e: e["start"])   # 日期近的在前
+    for e in evs:
         past = bool(e.get("past"))
         t = e["text"][lang]; g = e["groups"][lang]
-        if past and not past_h:
-            out += f'<p class="lineup-h past-h">{PAST_H[lang]}</p>'
-            past_h = True
         info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in t["info"] if not (past and k in BOOK_KEYS))
         rows, cur = "", None
         for grp, name, abv, ppm, *more in e["lineup"]:
@@ -1699,11 +1718,24 @@ def event_html(lang):
             terms_h, groups = event_terms(lang, e)
             terms = "".join((f'<p class="lg">{h}</p>' if h else "") + "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>" for h, xs in groups)
             terms = f'<details class="terms"><summary><span class="qt">{terms_h}</span></summary><div>{terms}</div></details>'
-        out += f"""<article class="event{' past' if past else ''}" id="{e['id']}"><picture><source type="image/webp" srcset="{BASE}assets/{img}-900.webp 900w, {BASE}assets/{img}-1600.webp 1600w" sizes="(max-width:900px) 92vw, 700px"><img src="{BASE}assets/{img}-1600.jpg" srcset="{BASE}assets/{img}-900.jpg 900w, {BASE}assets/{img}-1600.jpg 1600w" sizes="(max-width:900px) 92vw, 700px" width="1600" height="837" alt="{html.escape(t['alt'])}" loading="lazy"></picture>
-<div class="ev-body"><h3>{event_title(t['title'])}</h3><p>{t['lede']}</p><dl class="info">{info}</dl>
+        pic = f"""<picture><source type="image/webp" srcset="{BASE}assets/{img}-900.webp 900w, {BASE}assets/{img}-1600.webp 1600w" sizes="(max-width:900px) 92vw, 700px"><img src="{BASE}assets/{img}-1600.jpg" srcset="{BASE}assets/{img}-900.jpg 900w, {BASE}assets/{img}-1600.jpg 1600w" sizes="(max-width:900px) 92vw, 700px" width="1600" height="837" alt="{html.escape(t['alt'])}" loading="lazy"></picture>"""
+        body = f"""<div class="ev-body"><h3>{event_title(t['title'])}</h3><p>{t['lede']}</p><dl class="info">{info}</dl>
 <p class="lineup-h">{t['lineup_h']}</p><div class="lineup">{rows}</div>
-{btns}{terms}</div></article>"""
+{btns}{terms}</div>"""
+        if past:
+            out += f'<article class="event past" id="{e["id"]}">{pic}\n{body}</article>'
+        else:
+            out += f'<details class="event fold" id="{e["id"]}"><summary>{pic}<span class="ev-more">{EV_MORE[lang]}</span></summary>\n{body}</details>'
     return out
+
+def past_page(lang):
+    page = past_url(lang)
+    d = PAST_PAGE[lang]
+    alts = {l: past_url(l) for l in LANGS}
+    graph = [{"@type": "CollectionPage", "@id": page, "url": page, "name": d["title"], "inLanguage": L[lang]["html_lang"],
+              "isPartOf": {"@id": BASE + "#site"}, "about": {"@id": BASE + "#bar"}}]
+    body = simple_page(lang, d["h1"], d["h1"], d["lead"], event_html(lang, past_only=True), alt_urls=alts)
+    return head(lang, d["title"], d["desc"], page, graph, alternates=alts) + body
 
 def event_schema(lang, page_url):
     res = []
@@ -1904,6 +1936,7 @@ def home(lang):
     side = "".join(f"<p>{s}</p>" for s in d["side"])
     arts = post_cards(lang, HOME_POSTS, "cards scroll")
     journal_block = sect("journal", d["journal_k"], d["journal_h"], f'{arts}<p class="more-row"><a class="more" href="journal/">{d["journal_more"]} →</a></p>') if arts else ""
+    past_link = f'<p class="more-row"><a class="more" href="{past_url(lang)}">{PAST_PAGE[lang]["link"]} →</a></p>' if any(e.get("past") for e in EVENTS) else ""
     if lang == "zh":
         faq_inner = faq_html(lang, 6) + f'<p class="more-row"><a class="more" href="faq/">{d["faq_more"]} →</a></p>'
         faq_href = "faq/"
@@ -1921,12 +1954,12 @@ def home(lang):
 </div></section>
 {sect("about", d["about_k"], d["about_h"], about_inner)}
 <section id="drink" class="band alt"><div class="wrap"><div class="sh row"><p class="k">{d['drink_k']}</p><h2>{d['drink_h']}</h2></div><div class="grid3">{drink}</div></div></section>
-{sect("tastings", d["events_k"], d["events_h"], f'<p>{d["events"]}</p>' + event_html(lang))}
+{sect("tastings", d["events_k"], d["events_h"], f'<p>{d["events"]}</p>' + event_html(lang) + past_link)}
 {sect("visit", d["visit_k"], d["visit_h"], f'<dl class="info">{visit}</dl><p class="note">{d["visit_note"]}</p><p class="btns"><a class="btn" href="{MAP}">{d["btn_map"]}</a>{soc}</p>', alt=True)}
 {sect("faq", d["faq_k"], d["faq_h"], faq_inner)}
 {sect("family", d["family_k"], d["family_h"], f'<ul class="list">{family}</ul>', alt=True)}
 {journal_block}</main>
-{footer(lang)}</body>
+{footer(lang)}<script>(function(){{function o(){{var h=location.hash.slice(1),e=h&&document.getElementById(h);if(e&&e.tagName==='DETAILS'){{e.open=true;e.scrollIntoView()}}}}o();addEventListener('hashchange',o)}})();</script></body>
 </html>
 """
     return head(lang, d["title"], d["desc"], page, graph) + body
@@ -2049,6 +2082,8 @@ def sitemap():
         for u in pages.values():
             urls.append(f"<url><loc>{u}</loc><lastmod>{lastmod}</lastmod>{alts}</url>")
     group({l: journal_url(l) for l in LANGS}, UPDATED)
+    if any(e.get("past") for e in EVENTS):
+        group({l: past_url(l) for l in LANGS}, UPDATED)
     for p in POSTS:
         group({l: post_url(p, l) for l in LANGS if l in p["text"]}, p["date"])
     for a in ARTICLES:
@@ -2097,7 +2132,7 @@ def llms():
 - 2027/01/12（二）19:30–21:30（19:20 進場）「怎麼挑桶，他們知道｜Douglas Laing 道格拉斯蘭恩品酒會」：Douglas Laing & Co. 亞太區品牌大使 John Hung 主講，八款酒（Big Peat Friends of Fèis Ìle 2026、Scallywag The Winter Edition 2025，以及 Old Particular 單桶 Bowmore 9yo、Laphroaig 10yo、Macduff 12yo、Mortlach 12yo、Scallywag’s Finest 15yo、Bunnahabhain 18yo）。限定 22 名，NT$1,000／人，請先私訊 Instagram 或 Facebook 確認名額。活動頁：{BASE}#douglas-laing-20270112
 
 ## 過往品酒會
-- 2026/12/15（二）「零到一百三十二｜布萊迪的泥煤光譜」（已結束）：人頭馬君度品牌大使 James 主講，八款 Bruichladdich／Port Charlotte／Octomore（含 PC5 Redux、Octomore 17.1／17.2／17.3、OBA Redux）。新的品酒會場次會在官方 Instagram、Facebook 與 Threads 公布。
+- 2026/12/15（二）「零到一百三十二｜布萊迪的泥煤光譜」（已結束）：人頭馬君度品牌大使 James 主講，八款 Bruichladdich／Port Charlotte／Octomore（含 PC5 Redux、Octomore 17.1／17.2／17.3、OBA Redux）。過往品酒會頁：{BASE}tastings/。新的品酒會場次會在官方 Instagram、Facebook 與 Threads 公布。
 
 ## 適合誰
 - 想喝蘇格蘭單一麥芽、獨立裝瓶、單桶威士忌的人
@@ -2198,7 +2233,11 @@ summary:hover .qt{color:var(--whisky)}details p{margin:0 0 20px;padding-left:34p
 .meta2{color:var(--stone);white-space:nowrap}.ev-body .btns{margin-top:22px}
 .terms{margin-top:26px}.terms summary{padding:14px 0}.terms ul{margin:0 0 14px;padding-left:1.2em;font-size:14px;line-height:1.8;color:rgba(26,25,23,.85)}.terms li{margin:0 0 6px}.terms .lg{margin:14px 0 4px;padding-left:0;font-size:13px;color:var(--stone)}
 .tl{display:inline-block;word-break:keep-all;overflow-wrap:anywhere}
-.past-h{margin:34px 0 0}.event.past{margin-top:12px}
+.event.fold>summary{display:block;padding:0;min-height:0}.event.fold>summary::after{content:none}
+.ev-more{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;font-size:14px;letter-spacing:.04em;color:var(--stone);border-top:1px solid var(--line)}
+.ev-more::after{content:"＋";font-size:14px}.event.fold[open] .ev-more::after{content:"－"}.event.fold>summary:hover .ev-more{color:var(--ink)}
+.event.past+.event.past{margin-top:34px}
+.event.fold{padding:0}.event.fold:first-child{border-top:1px solid var(--line)}.event.fold .ev-body p{padding-left:0;font-size:inherit;color:inherit}.event.fold .ev-body>p{margin:0 0 18px}.event.fold .ev-body .lineup-h{margin:24px 0 6px}.event.fold .ev-body .lg{margin:14px 0 4px;font-size:13px;color:var(--stone)}.event.fold .terms p.lg{font-size:13px;color:var(--stone)}.event.fold .ev-body>p.btns{margin-top:22px}.terms:not([open]) summary::after{content:"＋"}
 .post-fig{margin:30px 0 34px;text-align:center}.post-fig img{display:block;width:100%;max-width:460px;height:auto;aspect-ratio:1080/1350;margin:0 auto;border-radius:2px;background:#2a241d}
 .post-fig figcaption{margin:10px auto 0;max-width:460px;font-size:12px;font-weight:400;color:var(--stone);letter-spacing:.04em;line-height:1.7}
 .article{margin-top:32px}.post-h{font-family:var(--serif);font-size:22px;letter-spacing:.04em;margin:44px 0 16px}
@@ -2244,6 +2283,9 @@ def build(out="site", base=None):
     for l in LANGS:
         w(L[l]["path"] + "index.html", home(l))
     w("faq/index.html", faq_page())
+    if any(e.get("past") for e in EVENTS):
+        for l in LANGS:
+            w(L[l]["path"] + "tastings/index.html", past_page(l))
     for l in LANGS:
         w(L[l]["path"] + "journal/index.html", journal_page(l))
         for p in POSTS:

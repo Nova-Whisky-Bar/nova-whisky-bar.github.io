@@ -7,6 +7,10 @@ https://nova-whisky-bar.github.io/journal/
 https://nova-whisky-bar.github.io/en/journal/
 https://nova-whisky-bar.github.io/ja/journal/
 https://nova-whisky-bar.github.io/ko/journal/
+https://nova-whisky-bar.github.io/tastings/
+https://nova-whisky-bar.github.io/en/tastings/
+https://nova-whisky-bar.github.io/ja/tastings/
+https://nova-whisky-bar.github.io/ko/tastings/
 https://nova-whisky-bar.github.io/journal/octomore-oba-redux-feis-ile-2026/
 https://nova-whisky-bar.github.io/en/journal/octomore-oba-redux-feis-ile-2026/
 https://nova-whisky-bar.github.io/ja/journal/octomore-oba-redux-feis-ile-2026/
