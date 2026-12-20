@@ -1564,11 +1564,11 @@ def event_terms(lang, e):
     return title, groups
 
 LINEUP_ABERLOUR = [
-    ("m1", "Aberlour-Glenlivet 12yo Pure Malt (Early 1980s)", "40%", None),
-    ("m1", "Aberlour 12yo Double Cask", "40%", None),
-    ("m2", "Aberlour 14yo Double Cask", "40%", None),
-    ("m3", "Aberlour 21yo Single Batch", "48%", None),
-    ("m4", "Aberlour A’Bunadh Batch #81", "61.6%", None),
+    ("", "Aberlour-Glenlivet 12yo Pure Malt (Early 1980s)", "40%", None),
+    ("", "Aberlour 12yo Double Cask", "40%", None),
+    ("", "Aberlour 14yo Double Cask", "40%", None),
+    ("", "Aberlour 21yo Single Batch", "48%", None),
+    ("", "Aberlour A’Bunadh Batch #81", "61.6%", None),
 ]
 LINEUP_DOUGLAS_LAING = [
     ("rrm", "Big Peat Friends of Fèis Ìle 2026", "52.6%", None, "PX Sherry Cask Finish"),
@@ -1584,12 +1584,7 @@ EVENTS = [dict(
     id="aberlour-20270105", start="2027-01-05T19:30:00+08:00", end="2027-01-05T21:30:00+08:00", door="19:20",
     price=600, seats=20, img="event-20270105", performer={"zh": "郭羿良", "en": "Kuo Yi Liang", "ja": "郭羿良", "ko": "Kuo Yi Liang"}, lineup=LINEUP_ABERLOUR,
     refund=("2026-12-29", "2027-01-02"),
-    groups={
-        "zh": {"m1": "第一樂章｜時光二重奏（跨世代盲飲）", "m2": "第二樂章｜橡木和聲", "m3": "第三樂章｜歲月慢板", "m4": "終樂章｜本源強音"},
-        "en": {"m1": "First movement | Duet of Time (blind, across generations)", "m2": "Second movement | Harmony in Oak", "m3": "Third movement | Adagio of Years", "m4": "Finale | Fortissimo"},
-        "ja": {"m1": "第一楽章｜時の二重奏（世代を越えたブラインド）", "m2": "第二楽章｜オークのハーモニー", "m3": "第三楽章｜歳月のアダージョ", "m4": "終楽章｜原酒のフォルティッシモ"},
-        "ko": {"m1": "1악장｜시간의 이중주 (세대를 넘나드는 블라인드)", "m2": "2악장｜오크의 하모니", "m3": "3악장｜세월의 아다지오", "m4": "피날레｜원액의 포르티시모"},
-    },
+    groups={l: {} for l in ("zh", "en", "ja", "ko")},   # 不分組，直接列酒款
     text={
         "zh": dict(title="時光樂章｜亞伯樂的時間滋味",
             lede="同樣的十二年，相隔四十多年的滋味。2027 年的第一場品酒會，我們回到 Speyside，用以雙桶熟成聞名的 Aberlour 亞伯樂開場。前兩杯來自同一間酒廠，同樣陳年 12 年、同樣 40%，一瓶是 1980 年代初裝瓶的老酒，一瓶是現在買得到的版本。接著從 14 年喝到 2026 年底才在台灣登場的 21 年 Single Batch，最後用 61.6% 的 A’Bunadh 雪莉原酒畫下句點。五杯不同時代、酒齡與強度的 Aberlour，新手和老饕都能一起聽完這段關於時間的樂章。",
@@ -1689,7 +1684,7 @@ def event_html(lang):
         for grp, name, abv, ppm, *more in e["lineup"]:
             if grp != cur:
                 if cur: rows += "</ol>"
-                rows += f'<p class="lg">{g[grp]}</p><ol>'
+                rows += (f'<p class="lg">{g[grp]}</p>' if grp else "") + "<ol>"
                 cur = grp
             p = g["undisclosed"] if ppm == "undisclosed" else ppm
             sep = ("｜" + p) if p else ""
