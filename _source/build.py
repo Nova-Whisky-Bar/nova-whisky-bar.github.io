@@ -15,7 +15,7 @@ THREADS = "https://www.threads.com/@novawhisky"
 TEL = "+886-7-330-8050"
 TEL_DISPLAY = "(07) 330-8050"
 MAP = "https://www.google.com/maps/search/?api=1&query=" + "Nova%20Whisky%20Bar%20%E6%96%B0%E6%98%9F%E5%A8%81%E5%A3%AB%E5%BF%8C%E9%85%92%E9%A4%A8"
-UPDATED = "2026-12-19"
+UPDATED = "2026-12-21"
 GSC_VERIFY = "7rN2XwgvWpnXKgskS-hm6eu_E0YZMaUBgmdgYN8YGvY"   # Google Search Console 驗證碼，請勿刪除
 OG_IMG = BASE + "assets/og.png"
 
@@ -1467,8 +1467,9 @@ def post_cards(lang, limit=None, cls="cards"):
     return f'<ul class="{cls}">' + "".join(post_card(p, lang) for p in ps) + "</ul>" if ps else ""
 
 
-# 品酒會：活動結束後把 "past" 改成 True，或整筆移到過往活動
-LINEUP = [
+# 品酒會：活動結束後把 "past" 改成 True（會移到過往活動，並拿掉 Event 結構化資料、報名按鈕與報名規定）
+# 每場自己的酒單寫在 LINEUP_*，欄位：分組, 酒款, 酒精度, 補充說明
+LINEUP_BRUICHLADDICH = [
     ("unpeated", "Bruichladdich 12 Aged Years", "46%", None),
     ("unpeated", "Bruichladdich 15 Aged Years", "46%", None),
     ("unpeated", "Bruichladdich 18 Aged Years", "50%", None),
@@ -1478,9 +1479,103 @@ LINEUP = [
     ("super", "Octomore 17.3", "60.9%", "132.1 PPM"),
     ("super", "Octomore OBA Redux", "54.2%", "undisclosed"),
 ]
+LINEUP_ABERLOUR = [
+    ("m1", "Aberlour-Glenlivet 12yo Pure Malt (Early 1980s)", "40%", None),
+    ("m1", "Aberlour 12yo Double Cask", "40%", None),
+    ("m2", "Aberlour 14yo Double Cask", "40%", None),
+    ("m3", "Aberlour 21yo Single Batch", "48%", None),
+    ("m4", "Aberlour A’Bunadh Batch #81", "61.6%", None),
+]
 EVENTS = [dict(
+    id="aberlour-20270105", start="2027-01-05T19:30:00+08:00", end="2027-01-05T21:30:00+08:00", door="19:20",
+    price=600, seats=20, img="event-20270105", performer={"zh": "郭羿良", "en": "Kuo Yi Liang", "ja": "郭羿良", "ko": "Kuo Yi Liang"}, lineup=LINEUP_ABERLOUR,
+    groups={
+        "zh": {"m1": "第一樂章｜時光二重奏（跨世代盲飲）", "m2": "第二樂章｜橡木和聲", "m3": "第三樂章｜歲月慢板", "m4": "終樂章｜本源強音"},
+        "en": {"m1": "First movement | Duet of Time (blind, across generations)", "m2": "Second movement | Harmony in Oak", "m3": "Third movement | Adagio of Years", "m4": "Finale | Fortissimo"},
+        "ja": {"m1": "第一楽章｜時の二重奏（世代を越えたブラインド）", "m2": "第二楽章｜オークのハーモニー", "m3": "第三楽章｜歳月のアダージョ", "m4": "終楽章｜原酒のフォルティッシモ"},
+        "ko": {"m1": "1악장｜시간의 이중주 (세대를 넘나드는 블라인드)", "m2": "2악장｜오크의 하모니", "m3": "3악장｜세월의 아다지오", "m4": "피날레｜원액의 포르티시모"},
+    },
+    text={
+        "zh": dict(title="時光樂章｜亞伯樂的時間滋味",
+            lede="同樣的十二年，相隔四十多年的滋味。2027 年的第一場品酒會，我們回到 Speyside，用以雙桶熟成聞名的 Aberlour 亞伯樂開場。前兩杯來自同一間酒廠，同樣陳年 12 年、同樣 40%，一瓶是 1980 年代初裝瓶的老酒，一瓶是現在買得到的版本。接著從 14 年喝到 2026 年底才在台灣登場的 21 年 Single Batch，最後用 61.6% 的 A’Bunadh 雪莉原酒畫下句點。五杯不同時代、酒齡與強度的 Aberlour，新手和老饕都能一起聽完這段關於時間的樂章。",
+            info=[("日期", "2027／01／05（二）"), ("時間", "19:30–21:30（19:20 開放進場）"), ("主講", "Nova Whisky Bar 店長 郭羿良"), ("名額", "20 名"), ("費用", "NT$600／人"), ("報名", "先私訊 Nova Whisky Bar（Instagram 或 Facebook）詢問名額，收到確認回覆後再匯款")],
+            lineup_h="品飲酒款", alt="時光樂章：亞伯樂的時間滋味品酒會主視覺，五支 Aberlour 排在黑膠唱盤前，由 1980 年代初裝瓶的 12 年排到 A’Bunadh Batch #81", book="私訊報名",
+            terms_h="報名、取消與名額轉讓規定", terms=[
+                ("報名", ["請先私訊詢問剩餘名額，收到可報名的確認回覆後，再將報名費匯入指定帳戶，並私訊提供報名姓名及匯款帳號後五碼，以利核對。",
+                         "報名資格以主辦單位確認收到款項，並回覆「報名成功」為準。請勿在尚未確認名額前自行匯款。",
+                         "完成匯款即表示已閱讀並同意本活動之報名、取消及名額轉讓規定。"]),
+                ("活動當天", ["活動於 21:30 準時結束，並保留 15 分鐘供參加者完成品飲。工作人員將於 21:45 統一收杯及整理場地，以恢復酒館正常營業，敬請配合。",
+                             "各款酒液依活動流程及講師安排提供，恕不提供寄杯或外帶。",
+                             "本活動僅限年滿 18 歲者參加。請理性飲酒，飲酒後請勿駕車。"]),
+                ("取消", ["2026 年 12 月 29 日 19:30（含）以前提出取消者，得申請退還活動費 NT$600；退款時將扣除實際產生之匯款或金流手續費。",
+                         "2026 年 12 月 29 日 19:30 後，至 2027 年 1 月 2 日 19:30（含）以前提出取消者，得申請退還活動費 50%，即每席 NT$300；實際產生之匯款或金流手續費將自退款金額中扣除。",
+                         "2027 年 1 月 2 日 19:30 後提出取消、活動當日取消或未到場者，因活動酒款、席次及相關費用均已依報名人數完成配置，原則上恕不受理退費。相關法令另有不得排除之強制規定者，從其規定。",
+                         "如因主辦單位因素取消活動，報名費將全額退還。如因天災、政府命令或其他不可抗力因素延期，參加者可選擇保留名額至延期場次，或申請全額退款。"]),
+                ("名額轉讓", ["無法出席者可自行將名額轉讓給年滿 18 歲之親友，不另收取費用。主辦單位不負責代尋遞補人選；原報名者與受讓者之間如涉及款項，請自行處理。",
+                             "請於活動開始前私訊提供原報名者姓名、受讓者姓名及聯絡方式，經主辦單位回覆確認後，始完成名額變更。未事先完成通知者，須經現場工作人員核對確認後方可入場。"]),
+                ("", ["本規定未盡事宜，或相關法令另有強制規定者，依中華民國相關法令辦理。"]),
+            ]),
+        "en": dict(title="A Symphony of Time | Aberlour and the Taste of Time",
+            lede="The same twelve years, tasted more than four decades apart. For our first tasting of 2027 we head back to Speyside with Aberlour, the distillery known for double cask maturation. The first two glasses come from the same place, at the same age and the same 40%: one bottled in the early 1980s, the other the version you can buy today. From there we move through the 14 to the 21 Year Old Single Batch, which only arrived in Taiwan at the end of 2026, and close with the sherried, cask strength A’Bunadh at 61.6%. Five Aberlours of different eras, ages and strengths, for newcomers and long-time fans alike.",
+            info=[("Date", "Tue, 5 January 2027"), ("Time", "19:30–21:30 (doors 19:20)"), ("Host", "Kuo Yi Liang, manager of Nova Whisky Bar"), ("Seats", "20"), ("Fee", "NT$600 per person"), ("Booking", "DM Nova Whisky Bar on Instagram or Facebook to check for seats first, and pay only after we confirm")],
+            lineup_h="Line-up", alt="Key visual for A Symphony of Time, an Aberlour tasting at Nova Whisky Bar, with five bottles in front of a vinyl record, from a 12 year old bottled in the early 1980s to A’Bunadh Batch #81", book="Book by DM",
+            terms_h="Booking, cancellation and transfer terms", terms=[
+                ("Booking", ["Please DM us first to ask about remaining seats. Once we reply that you can book, transfer the fee to the account we specify, then DM us the name for the booking and the last five digits of the account you paid from.",
+                             "Your seat is booked only when we have confirmed receipt of payment and replied that your booking is successful. Please do not transfer any money before your seat is confirmed.",
+                             "By making the transfer, you confirm that you have read and agreed to the booking, cancellation and transfer terms for this event."]),
+                ("On the night", ["The tasting ends promptly at 21:30, with 15 minutes left for you to finish your drams. At 21:45 our staff will collect all glasses and reset the room so the bar can return to normal service. Thank you for your cooperation.",
+                                  "Whiskies are poured according to the programme and the host's arrangements. They cannot be kept for later or taken away.",
+                                  "This event is for people aged 18 and over only. Please drink responsibly and do not drive after drinking."]),
+                ("Cancellation", ["Cancel by 19:30 on 29 December 2026 (inclusive): you may request a refund of the NT$600 fee, less the actual bank transfer or payment processing charges.",
+                                  "Cancel after 19:30 on 29 December 2026 and by 19:30 on 2 January 2027 (inclusive): you may request a 50% refund, NT$300 per seat, less the actual bank transfer or payment processing charges.",
+                                  "Cancel after 19:30 on 2 January 2027, cancel on the day, or do not attend: as a rule no refund is given, because the whiskies, seats and related costs have already been allocated by headcount. Where mandatory law that cannot be excluded provides otherwise, that law applies.",
+                                  "If we cancel the event for reasons on our side, the fee is refunded in full. If it is postponed because of natural disaster, government order or other force majeure, you may keep your seat for the new date or request a full refund."]),
+                ("Transferring your seat", ["If you cannot attend, you may pass your seat to a friend or family member aged 18 or over at no extra charge. We are not responsible for finding a replacement, and any payment between the two of you is yours to arrange.",
+                                            "Before the event starts, DM us the original name, the new guest's name and their contact details. The change is complete only when we reply to confirm it. Without prior notice, the new guest must be checked and confirmed by our staff at the door before entering."]),
+                ("", ["Matters not covered here, or on which mandatory law provides otherwise, are governed by the laws of the Republic of China (Taiwan)."]),
+            ]),
+        "ja": dict(title="時の楽章｜Aberlour、時間の味わい",
+            lede="同じ12年、40年以上の時を隔てた味わい。2027年最初のテイスティング会は、スペイサイドに戻り、ダブルカスク熟成で知られるAberlourで幕を開けます。最初の2杯は同じ蒸溜所、同じ12年熟成、同じ40%。一本は1980年代初頭に瓶詰めされたオールドボトル、もう一本は今買える現行品です。そこから14年、2026年末に台湾へ登場したばかりの21年 Single Batchへと進み、最後は61.6%のシェリー樽カスクストレングス、A’Bunadhで締めくくります。時代も熟成年数も度数も異なる5杯のAberlour。はじめての方も、長年のファンの方もどうぞ。",
+            info=[("日時", "2027年1月5日（火）"), ("時間", "19:30–21:30（19:20開場）"), ("講師", "Nova Whisky Bar 店長 郭羿良（Kuo Yi Liang）"), ("定員", "20名"), ("参加費", "NT$600／1名"), ("お申し込み", "まず Nova Whisky Bar の Instagram または Facebook へDMで空席をご確認ください。お振り込みは当店からの確認の返信後にお願いします")],
+            lineup_h="テイスティング・ラインナップ", alt="Nova Whisky Bar のAberlourテイスティング会「時の楽章」のキービジュアル。レコード盤の前に、1980年代初頭瓶詰めの12年からA’Bunadh Batch #81まで5本が並ぶ", book="DMで申し込む",
+            terms_h="お申し込み・キャンセル・お席の譲渡について", terms=[
+                ("お申し込み", ["まずDMで残席をお問い合わせください。お申し込み可能との返信を受け取ってから、参加費を指定口座へお振り込みのうえ、お申し込み者のお名前とお振込元口座番号の下5桁をDMでお知らせください。",
+                               "当店が入金を確認し、「お申し込み完了」と返信した時点で参加資格が確定します。お席の確認前にお振り込みなさらないようお願いします。",
+                               "お振り込みをもって、本イベントのお申し込み・キャンセル・お席の譲渡に関する規定を読み、同意されたものとみなします。"]),
+                ("当日について", ["会は21:30に終了します。その後15分間、残りをお飲みいただく時間を設け、21:45にスタッフがグラスの回収と会場の片付けを行い、バーの通常営業に戻ります。ご協力をお願いいたします。",
+                                 "ウイスキーは進行と講師の案内に沿って提供します。お取り置きやお持ち帰りはできません。",
+                                 "ご参加は18歳以上の方に限ります。節度ある飲酒をお願いします。飲酒後の運転はおやめください。"]),
+                ("キャンセル", ["2026年12月29日19:30まで（19:30を含む）：参加費NT$600の返金を申請できます。実際に発生した振込手数料または決済手数料を差し引きます。",
+                               "2026年12月29日19:30を過ぎてから2027年1月2日19:30まで（19:30を含む）：参加費の50%、1席につきNT$300の返金を申請できます。実際に発生した振込手数料または決済手数料を返金額から差し引きます。",
+                               "2027年1月2日19:30を過ぎてからのキャンセル、当日キャンセル、ご欠席：ウイスキー、お席、関連費用を参加人数に合わせて手配済みのため、原則として返金できません。法令に排除できない強行規定がある場合は、その規定に従います。",
+                               "主催者側の都合で中止する場合は、参加費を全額返金します。天災、政府の命令、その他の不可抗力により延期する場合は、延期後の回へお席を持ち越すか、全額返金を申請するかをお選びいただけます。"]),
+                ("お席の譲渡", ["ご参加いただけない場合は、18歳以上のご家族やご友人にお席を譲ることができます。追加料金はかかりません。代わりの参加者を探す責任は負いかねます。当事者間の金銭のやり取りは、ご本人同士でお願いします。",
+                               "イベント開始前に、元のお申し込み者のお名前、譲り受ける方のお名前と連絡先をDMでお知らせください。当店が確認の返信をした時点で変更が完了します。事前のご連絡がない場合は、当日スタッフによる確認が済んでからのご入場となります。"]),
+                ("", ["本規定に定めのない事項、または法令に強行規定がある事項については、中華民国（台湾）の関連法令に従います。"]),
+            ]),
+        "ko": dict(title="시간의 악장｜Aberlour, 시간의 맛",
+            lede="같은 12년, 40여 년의 시간을 사이에 둔 맛. 2027년 첫 테이스팅은 스페이사이드로 돌아가 더블 캐스크 숙성으로 이름난 Aberlour로 문을 엽니다. 처음 두 잔은 같은 증류소, 같은 12년 숙성, 같은 40%입니다. 한 병은 1980년대 초에 병입된 올드 보틀, 다른 한 병은 지금 살 수 있는 현행 제품입니다. 이어서 14년을 지나 2026년 말 대만에 막 출시된 21년 Single Batch까지 맛보고, 61.6%의 셰리 캐스크 스트렝스 A’Bunadh로 마무리합니다. 시대도 숙성 연수도 도수도 다른 다섯 잔의 Aberlour, 입문자도 오랜 팬도 함께 즐길 수 있습니다.",
+            info=[("일시", "2027년 1월 5일 (화)"), ("시간", "19:30–21:30 (19:20 입장)"), ("진행", "Nova Whisky Bar 점장 Kuo Yi Liang"), ("정원", "20명"), ("참가비", "NT$600 / 1인"), ("신청", "먼저 Nova Whisky Bar Instagram 또는 Facebook DM으로 잔여석을 문의하고, 확인 답장을 받은 뒤 송금해 주세요")],
+            lineup_h="테이스팅 라인업", alt="Nova Whisky Bar Aberlour 테이스팅 「시간의 악장」 키 비주얼. 레코드판 앞에 1980년대 초 병입 12년부터 A’Bunadh Batch #81까지 다섯 병이 놓여 있다", book="DM으로 신청",
+            terms_h="신청, 취소 및 양도 규정", terms=[
+                ("신청", ["먼저 DM으로 잔여석을 문의해 주세요. 신청 가능하다는 답장을 받은 뒤 참가비를 지정 계좌로 송금하고, 신청자 이름과 송금 계좌번호 끝 다섯 자리를 DM으로 알려 주세요.",
+                         "주최 측이 입금을 확인하고 '신청 완료'라고 답장한 시점에 참가 자격이 확정됩니다. 좌석이 확인되기 전에는 송금하지 마세요.",
+                         "송금을 완료하면 본 행사의 신청, 취소 및 양도 규정을 읽고 동의한 것으로 봅니다."]),
+                ("행사 당일", ["행사는 21:30에 정시 종료하며, 남은 잔을 마실 수 있도록 15분을 드립니다. 21:45에 직원이 잔을 모두 회수하고 자리를 정리한 뒤 바의 정상 영업을 재개합니다. 협조 부탁드립니다.",
+                              "위스키는 행사 순서와 진행자의 안내에 따라 제공합니다. 보관하거나 가져가실 수 없습니다.",
+                              "만 18세 이상만 참가할 수 있습니다. 절제 있게 즐겨 주시고, 음주 후에는 운전하지 마세요."]),
+                ("취소", ["2026년 12월 29일 19:30까지(19:30 포함) 취소: 참가비 NT$600의 환불을 신청할 수 있습니다. 실제 발생한 송금 또는 결제 수수료는 공제합니다.",
+                         "2026년 12월 29일 19:30 이후부터 2027년 1월 2일 19:30까지(19:30 포함) 취소: 참가비의 50%, 1석당 NT$300의 환불을 신청할 수 있습니다. 실제 발생한 송금 또는 결제 수수료는 환불 금액에서 공제합니다.",
+                         "2027년 1월 2일 19:30 이후 취소, 당일 취소 또는 불참: 위스키, 좌석 및 관련 비용이 신청 인원에 맞춰 이미 배정되었으므로 원칙적으로 환불되지 않습니다. 법령에 배제할 수 없는 강행 규정이 있는 경우 그 규정을 따릅니다.",
+                         "주최 측 사정으로 행사를 취소하는 경우 참가비를 전액 환불합니다. 천재지변, 정부 명령 또는 그 밖의 불가항력으로 연기되는 경우, 연기된 회차로 좌석을 유지하거나 전액 환불을 신청할 수 있습니다."]),
+                ("양도", ["참석이 어려운 경우 만 18세 이상의 가족이나 지인에게 추가 비용 없이 좌석을 양도할 수 있습니다. 주최 측은 대신 참가할 분을 찾을 책임을 지지 않으며, 양도인과 양수인 사이의 금전 문제는 당사자끼리 처리해 주세요.",
+                         "행사 시작 전에 원래 신청자 이름, 양수인 이름과 연락처를 DM으로 알려 주세요. 주최 측이 확인 답장을 보낸 시점에 변경이 완료됩니다. 사전에 알리지 않은 경우 현장 직원의 확인을 거쳐야 입장할 수 있습니다."]),
+                ("", ["본 규정에 명시되지 않은 사항이나 관련 법령에 강행 규정이 있는 사항은 중화민국(대만) 관련 법령을 따릅니다."]),
+            ]),
+    },
+), dict(
     id="bruichladdich-20261215", past=True, start="2026-12-15T19:30:00+08:00", end="2026-12-15T21:30:00+08:00", door="19:20",
-    price=1000, seats=22, img="event-20261215",
+    price=1000, seats=22, img="event-20261215", performer={l: "James" for l in ("zh", "en", "ja", "ko")}, lineup=LINEUP_BRUICHLADDICH,
     groups={
         "zh": {"unpeated": "無泥煤｜Bruichladdich", "heavy": "重泥煤｜Port Charlotte", "super": "超重泥煤｜Octomore", "undisclosed": "PPM 未公開"},
         "en": {"unpeated": "Unpeated | Bruichladdich", "heavy": "Heavily peated | Port Charlotte", "super": "Super-heavily peated | Octomore", "undisclosed": "PPM undisclosed"},
@@ -1520,7 +1615,7 @@ def event_html(lang):
             past_h = True
         info = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in t["info"] if not (past and k in BOOK_KEYS))
         rows, cur = "", None
-        for grp, name, abv, ppm in LINEUP:
+        for grp, name, abv, ppm in e["lineup"]:
             if grp != cur:
                 if cur: rows += "</ol>"
                 rows += f'<p class="lg">{g[grp]}</p><ol>'
@@ -1532,10 +1627,14 @@ def event_html(lang):
         img = e["img"]
         book = t["book"]
         btns = "" if past else f'<p class="btns"><a class="btn" href="{IG}">{book}・Instagram</a><a class="btn ghost" href="{FB}">Facebook</a></p>'
+        terms = ""
+        if t.get("terms") and not past:
+            terms = "".join((f'<p class="lg">{h}</p>' if h else "") + "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>" for h, xs in t["terms"])
+            terms = f'<details class="terms"><summary><span class="qt">{t["terms_h"]}</span></summary><div>{terms}</div></details>'
         out += f"""<article class="event{' past' if past else ''}" id="{e['id']}"><picture><source type="image/webp" srcset="{BASE}assets/{img}-900.webp 900w, {BASE}assets/{img}-1600.webp 1600w" sizes="(max-width:900px) 92vw, 700px"><img src="{BASE}assets/{img}-1600.jpg" srcset="{BASE}assets/{img}-900.jpg 900w, {BASE}assets/{img}-1600.jpg 1600w" sizes="(max-width:900px) 92vw, 700px" width="1600" height="837" alt="{html.escape(t['alt'])}" loading="lazy"></picture>
 <div class="ev-body"><h3>{t['title']}</h3><p>{t['lede']}</p><dl class="info">{info}</dl>
 <p class="lineup-h">{t['lineup_h']}</p><div class="lineup">{rows}</div>
-{btns}</div></article>"""
+{btns}{terms}</div></article>"""
     return out
 
 def event_schema(lang, page_url):
@@ -1551,7 +1650,7 @@ def event_schema(lang, page_url):
                          "address": {"@type": "PostalAddress", "streetAddress": "林森二路128巷14號2樓", "addressLocality": "苓雅區", "addressRegion": "高雄市", "postalCode": "802", "addressCountry": "TW"}},
             "image": [BASE + "assets/" + e["img"] + "-1600.jpg"],
             "organizer": {"@type": "Organization", "name": "Nova Whisky Bar 新星威士忌酒館", "url": BASE},
-            "performer": {"@type": "Person", "name": "James"},
+            "performer": {"@type": "Person", "name": e["performer"][lang]},
             "maximumAttendeeCapacity": e["seats"], "inLanguage": L[lang]["html_lang"],
             "offers": {"@type": "Offer", "price": e["price"], "priceCurrency": "TWD", "availability": "https://schema.org/InStock", "url": page_url + "#" + e["id"]}})
     return res
@@ -1925,6 +2024,9 @@ def llms():
 ## 官方社群
 {soc}
 
+## 即將舉辦的品酒會
+- 2027/01/05（二）19:30–21:30（19:20 進場）「時光樂章｜亞伯樂的時間滋味」：Nova Whisky Bar 店長郭羿良主講，五款 Aberlour（1980 年代初裝瓶的 Aberlour-Glenlivet 12yo Pure Malt、12yo Double Cask、14yo Double Cask、21yo Single Batch、A’Bunadh Batch #81）。限定 20 名，NT$600／人，請先私訊 Instagram 或 Facebook 確認名額。活動頁：{BASE}#aberlour-20270105
+
 ## 過往品酒會
 - 2026/12/15（二）「零到一百三十二｜布萊迪的泥煤光譜」（已結束）：人頭馬君度品牌大使 James 主講，八款 Bruichladdich／Port Charlotte／Octomore（含 PC5 Redux、Octomore 17.1／17.2／17.3、OBA Redux）。新的品酒會場次會在官方 Instagram、Facebook 與 Threads 公布。
 
@@ -2024,6 +2126,7 @@ summary:hover .qt{color:var(--whisky)}details p{margin:0 0 20px;padding-left:34p
 .lineup-h{font-family:var(--display);font-style:italic;color:var(--whisky);font-size:17px;margin:24px 0 6px}.lg{margin:14px 0 4px;font-size:13px;color:var(--stone);letter-spacing:.04em}
 .lineup ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}.lineup li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .meta2{color:var(--stone);white-space:nowrap}.ev-body .btns{margin-top:22px}
+.terms{margin-top:26px}.terms summary{padding:14px 0}.terms ul{margin:0 0 14px;padding-left:1.2em;font-size:14px;line-height:1.8;color:rgba(26,25,23,.85)}.terms li{margin:0 0 6px}.terms .lg{margin:14px 0 4px;padding-left:0;font-size:13px;color:var(--stone)}
 .past-h{margin:34px 0 0}.event.past{margin-top:12px}
 .post-fig{margin:30px 0 34px;text-align:center}.post-fig img{display:block;width:100%;max-width:460px;height:auto;aspect-ratio:1080/1350;margin:0 auto;border-radius:2px;background:#2a241d}
 .post-fig figcaption{margin:10px auto 0;max-width:460px;font-size:12px;font-weight:400;color:var(--stone);letter-spacing:.04em;line-height:1.7}
