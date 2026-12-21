@@ -31,6 +31,17 @@
 3. 執行 `python3 build.py`，把輸出的 `site/` 內容複製到 repository 根目錄。
    各語文章列表、首頁文章區塊、sitemap.xml、llms.txt 會一起更新。
 
+## GEO 健檢
+
+`python3 build.py` 產生完會自動執行 `_source/geo_check.py`，檢查四語頁面的店名、地址、電話、營業時間、
+結構化資料（BarOrPub、FAQPage、Event）、hreflang、canonical、sitemap、robots.txt、llms.txt 是否一致。
+出現「錯誤」時結束代碼為 1，先修好再推送；「提醒」不擋推送。
+
+也可以單獨檢查正式網站目前的內容：在 repository 根目錄執行 `python3 _source/geo_check.py .`
+
+店家資料由 geo_check.py 直接從 build.py 讀取，資訊有變動時只要改 build.py。
+只改了一部分（例如結構化資料改了、頁面文字沒改）會被抓出來。
+
 ## 之後若購買網域
 
 改 `build.py` 第一行的 BASE 後重新產生，並在 repository 根目錄加上 `CNAME` 檔。

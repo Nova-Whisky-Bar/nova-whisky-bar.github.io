@@ -2317,3 +2317,7 @@ if __name__ == "__main__":
         build("preview", "/")
     else:
         build()
+        # 產生完自動跑 GEO 健檢；有錯誤就停下來（結束代碼 1），修好再推送
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import geo_check
+        sys.exit(geo_check.print_report(geo_check.check("site"), "site"))
