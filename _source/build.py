@@ -15,7 +15,7 @@ THREADS = "https://www.threads.com/@novawhisky"
 TEL = "+886-7-330-8050"
 TEL_DISPLAY = "(07) 330-8050"
 MAP = "https://www.google.com/maps/search/?api=1&query=" + "Nova%20Whisky%20Bar%20%E6%96%B0%E6%98%9F%E5%A8%81%E5%A3%AB%E5%BF%8C%E9%85%92%E9%A4%A8"
-UPDATED = "2026-12-26"
+UPDATED = "2026-12-27"
 GSC_VERIFY = "7rN2XwgvWpnXKgskS-hm6eu_E0YZMaUBgmdgYN8YGvY"   # Google Search Console 驗證碼，請勿刪除
 OG_IMG = BASE + "assets/og.png"
 
@@ -426,8 +426,8 @@ POSTS = [dict(
             notes=[("品飲日期", "2026/12/26 21:21"),
                    ("酒色", "深琥珀色"),
                    ("香氣", "柔和的櫻桃和黑醋栗這類莓果果香、柑橘和些微瓜果甜香，接著是甜美的太妃糖、榛果巧克力、核桃和香草，後段是木質、丁香、皮革、些微雪茄葉和辛香料"),
-                   ("口感", "柔順口感。剛入口有柑橘、莓果、深色漿果、果乾、鹹甜感、太妃糖、巧克力、咖啡、香草、木質、豆蔻與辛香料（圓潤甜美有層次）"),
-                   ("尾韻", "中等細長尾韻。莓果、覆盆子、無花果乾、巧克力、核桃、木質、丁香、菸草與胡椒（很舒服的老雪莉桶果香甜味與木質感）")]),
+                   ("口感", "柔順口感。剛入口有柑橘、莓果、深色漿果、果乾、鹹甜感、太妃糖、巧克力、咖啡、香草、木質、豆蔻與辛香料，整體圓潤甜美有層次"),
+                   ("尾韻", "中等細長尾韻。莓果、覆盆子、無花果乾、巧克力、核桃、木質、丁香、菸草與胡椒，是很舒服的老雪莉桶果香甜味與木質感")]),
         "en": dict(
             title="Gordon & MacPhail Connoisseurs Choice Glentauchers 1993 27 Years Old",
             lead="Distilled the year after Glentauchers came back to life, then left for 27 years in a first-fill sherry puncheon.",
