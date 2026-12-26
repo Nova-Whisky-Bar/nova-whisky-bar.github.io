@@ -11,6 +11,10 @@ https://nova-whisky-bar.github.io/tastings/
 https://nova-whisky-bar.github.io/en/tastings/
 https://nova-whisky-bar.github.io/ja/tastings/
 https://nova-whisky-bar.github.io/ko/tastings/
+https://nova-whisky-bar.github.io/journal/glentauchers-1993-27-gordon-macphail-2635/
+https://nova-whisky-bar.github.io/en/journal/glentauchers-1993-27-gordon-macphail-2635/
+https://nova-whisky-bar.github.io/ja/journal/glentauchers-1993-27-gordon-macphail-2635/
+https://nova-whisky-bar.github.io/ko/journal/glentauchers-1993-27-gordon-macphail-2635/
 https://nova-whisky-bar.github.io/journal/octomore-oba-redux-feis-ile-2026/
 https://nova-whisky-bar.github.io/en/journal/octomore-oba-redux-feis-ile-2026/
 https://nova-whisky-bar.github.io/ja/journal/octomore-oba-redux-feis-ile-2026/
