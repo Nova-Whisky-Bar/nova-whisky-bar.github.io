@@ -11,6 +11,10 @@ https://nova-whisky-bar.github.io/tastings/
 https://nova-whisky-bar.github.io/en/tastings/
 https://nova-whisky-bar.github.io/ja/tastings/
 https://nova-whisky-bar.github.io/ko/tastings/
+https://nova-whisky-bar.github.io/journal/ballantines-30-very-old-1980s/
+https://nova-whisky-bar.github.io/en/journal/ballantines-30-very-old-1980s/
+https://nova-whisky-bar.github.io/ja/journal/ballantines-30-very-old-1980s/
+https://nova-whisky-bar.github.io/ko/journal/ballantines-30-very-old-1980s/
 https://nova-whisky-bar.github.io/journal/glentauchers-1993-27-gordon-macphail-2635/
 https://nova-whisky-bar.github.io/en/journal/glentauchers-1993-27-gordon-macphail-2635/
 https://nova-whisky-bar.github.io/ja/journal/glentauchers-1993-27-gordon-macphail-2635/
