@@ -11,6 +11,10 @@ https://nova-whisky-bar.github.io/tastings/
 https://nova-whisky-bar.github.io/en/tastings/
 https://nova-whisky-bar.github.io/ja/tastings/
 https://nova-whisky-bar.github.io/ko/tastings/
+https://nova-whisky-bar.github.io/journal/deanston-15-burgundy-cask-finish/
+https://nova-whisky-bar.github.io/en/journal/deanston-15-burgundy-cask-finish/
+https://nova-whisky-bar.github.io/ja/journal/deanston-15-burgundy-cask-finish/
+https://nova-whisky-bar.github.io/ko/journal/deanston-15-burgundy-cask-finish/
 https://nova-whisky-bar.github.io/journal/ballantines-30-very-old-1980s/
 https://nova-whisky-bar.github.io/en/journal/ballantines-30-very-old-1980s/
 https://nova-whisky-bar.github.io/ja/journal/ballantines-30-very-old-1980s/
